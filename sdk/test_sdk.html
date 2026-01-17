@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Merchant Test Page</h1>
+    <button onclick="payNow()">Pay ₹5000</button>
+
+    <script src="gateway.js"></script>
+    <script>
+        PaymentGateway.init({ merchantId: 'mct_123' });
+        function payNow() {
+            PaymentGateway.open({
+                amount: 5000,
+                order_id: 'TEST_ORDER_99',
+                onSuccess: (res) => alert("Success! ID: " + res.payment_id)
+            });
+        }
+    </script>
+</body>
+</html>
